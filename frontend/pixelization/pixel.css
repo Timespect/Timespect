@@ -1,0 +1,94 @@
+@font-face {
+  font-family: "Compliance Sans";
+  src: url("/fonts/ComplianceSans.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* Токены дизайна. Всё меняется здесь, в одном месте */
+:root {
+  --px-ink: #000000;
+  --px-paper: #ffffff;
+  --px-muted: #555555;
+  --px-gray: #b0b0b0;
+  --px-accent: #E71B70;
+  --px-border: 4px;
+  --px-radius: 16px;
+  --px-font: "Compliance Sans", ui-monospace, monospace;
+}
+
+/* Текст. Любой тег с классом px-text получает шрифт и мягкую пикселизацию */
+.px-text {
+  font-family: var(--px-font);
+  filter: url(#px-text);
+}
+.px-tone-ink { color: var(--px-ink); }
+.px-tone-muted { color: var(--px-muted); }
+.px-tone-accent { color: var(--px-accent); }
+.px-h1 { font-size: 2rem; line-height: 1.15; margin: 0; font-weight: 400; }
+.px-h2 { font-size: 1.5rem; line-height: 1.2; margin: 0; font-weight: 400; }
+.px-h3 { font-size: 1.25rem; line-height: 1.25; margin: 0; font-weight: 400; }
+
+/* Рамка рисуется псевдоэлементом позади содержимого, сам тег остаётся обычным */
+.px-btn,
+.px-box,
+.px-field__box {
+  position: relative;
+  isolation: isolate;
+}
+.px-btn::before,
+.px-box::before,
+.px-field__box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-sizing: border-box;
+  pointer-events: none;
+  border: var(--px-border) solid var(--px-edge-color, var(--px-ink));
+  border-radius: var(--px-radius);
+  background: var(--px-edge-bg, transparent);
+  filter: url(#px-border);
+}
+.px-box--dashed::before { border-style: dashed; }
+
+/* Кнопка */
+.px-btn {
+  --px-edge-bg: var(--px-paper);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  background: transparent;
+  color: var(--px-ink);
+  cursor: pointer;
+}
+.px-btn--solid,
+.px-btn[aria-pressed="true"] {
+  --px-edge-bg: var(--px-ink);
+  color: var(--px-paper);
+}
+.px-btn--icon { width: 48px; padding: 0; }
+.px-btn:active:not(:disabled) { transform: translateY(2px); }
+.px-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.px-btn:focus-visible { outline: 2px dashed var(--px-accent); outline-offset: 4px; }
+
+/* Поле ввода */
+.px-field { display: flex; flex-direction: column; gap: 4px; }
+.px-field__label { color: var(--px-ink); font-size: 0.875rem; }
+.px-field__box { display: block; --px-radius: 12px; }
+.px-field__box:focus-within { --px-edge-color: var(--px-accent); }
+.px-field__input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--px-ink);
+  font-size: 1rem;
+}
+.px-field__input::placeholder { color: var(--px-gray); }
