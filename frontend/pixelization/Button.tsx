@@ -21,7 +21,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       className={cn('px-btn', `px-btn--${variant}`, size === 'icon' && 'px-btn--icon', className)}
       {...rest}
     >
-      <span className="px-text text-[20px]">{children}</span>
+      <span className="px-text [font-size:inherit]!">{children}</span>
     </button>
   )
 })

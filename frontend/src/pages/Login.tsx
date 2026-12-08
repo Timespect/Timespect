@@ -45,7 +45,7 @@ export default function LoginDemo() {
           autoComplete="current-password" 
           />
 
-          <Button type="submit" variant="solid" className={`min-w-65 justify-self-center`}>
+          <Button type="submit" variant="solid" className={`min-w-65 justify-self-center text-xl`}>
             Далее
           </Button>
 

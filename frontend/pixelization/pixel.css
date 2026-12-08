@@ -1,3 +1,4 @@
+/* Шрифт. Положи файл в public/fonts/ComplianceSans.woff2 (или поменяй путь) */
 @font-face {
   font-family: "Compliance Sans";
   src: url("/fonts/ComplianceSans.woff2") format("woff2");
@@ -10,12 +11,14 @@
   --px-paper: #ffffff;
   --px-muted: #555555;
   --px-gray: #b0b0b0;
-  --px-accent: #E71B70;
+  --px-accent: #e91e78; /* розовый из подзаголовков, подставь точный hex из Figma */
   --px-border: 4px;
   --px-radius: 16px;
   --px-font: "Compliance Sans", ui-monospace, monospace;
 }
 
+/* Всё ниже лежит в слое components, поэтому классы Tailwind (text-xl, hidden и т.д.) перебивают эти правила */
+@layer components {
 /* Текст. Любой тег с классом px-text получает шрифт и мягкую пикселизацию */
 .px-text {
   font-family: var(--px-font);
@@ -92,3 +95,4 @@
   font-size: 1rem;
 }
 .px-field__input::placeholder { color: var(--px-gray); }
+}

@@ -56,7 +56,7 @@ export default function Register() {
 
           <div className="flex flex-col items-center justify-end gap-6">
             <img src="/clippy.png" alt="Клиппи" className="w-48" />
-            <Button type="submit" variant="solid" className="min-w-65">
+            <Button type="submit" variant="solid" className="min-w-65 text-xl">
               Далее
             </Button>
           </div>
