@@ -1,8 +1,8 @@
-import { Button, Field, PixelBox, PixelFilters } from '../../pixelization/index'
+import { Button, Field, PixelBox, PixelFilters, Text } from '../../pixelization/index'
 import { Link } from 'react-router-dom'
 
 /** Экран входа из макета. Нужен, чтобы быстро проверить, что всё выглядит как в Figma. */
-export default function LoginDemo() {
+export default function Login() {
   return (
     <>
       <PixelFilters />
@@ -21,8 +21,8 @@ export default function LoginDemo() {
           </Link>
           
           <div className={`flex flex-col`}>
-            <p className={`font-chaos text-6xl -m-2`}>Таймспект</p>
-            <p className={`font-chaos text-accent text-4xl`}>вход</p>
+            <Text className={`font-chaos text-6xl -m-2`}>Таймспект</Text>
+            <Text className={`font-chaos text-accent text-4xl`}>вход</Text>
           </div>
         </div>
 

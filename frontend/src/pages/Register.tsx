@@ -22,8 +22,8 @@ export default function Register() {
       </Link>
 
       <main className="mx-auto max-w-4xl p-8 text-center">
-        <p className="font-chaos text-6xl -m-2">Таймспект</p>
-        <p className="font-chaos text-accent text-4xl">регистрация</p>
+        <Text className="font-chaos text-6xl -m-2">Таймспект</Text>
+        <Text className="font-chaos text-accent text-4xl">регистрация</Text>
 
         <PixelBox
           as="form"

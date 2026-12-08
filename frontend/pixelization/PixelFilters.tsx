@@ -8,7 +8,7 @@ type Props = {
 }
 
 /** Монтируется один раз в корне приложения. Сам ничего не рисует. */
-export function PixelFilters({ cell = 3, textBlur = 0.35, edgeBlur = 0.6 }: Props) {
+export function PixelFilters({ cell = 3, textBlur = 0.5, edgeBlur = 0.6 }: Props) {
   const r = Math.max(0, Math.floor((cell - 1) / 2))
   const size = r * 2 + 1
   return (

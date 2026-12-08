@@ -75,7 +75,7 @@ export default function LandingPage({ onRegister, onLogin }: Props) {
       <PixelFilters />
       <main className="mx-auto max-w-5xl px-6 py-8">
         <header className="text-center">
-          <h1 className="font-chaos text-6xl">Таймспект</h1>
+          <Text className="font-chaos text-6xl">Таймспект</Text>
         </header>
 
         {/* Три плашки с преимуществами */}
