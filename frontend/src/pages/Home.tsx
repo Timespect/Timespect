@@ -30,7 +30,7 @@ type Props = {
   onContinue?: (files: File[]) => void
 }
 
-export default function HomePage({ onContinue }: Props) {
+export default function Home({ onContinue }: Props) {
   const [files, setFiles] = useState<File[]>([])
   const [dragging, setDragging] = useState(false)
   const [notice, setNotice] = useState('')
