@@ -8,16 +8,12 @@ export default function Login() {
       <PixelFilters />
       <main className={`mx-auto max-w-160 p-8 text-center`}>
         <div className={`flex justify-center`}>
-          <Link to="/" className={`absolute left-12 top-12`}>
-            <Button
-                variant="solid"
-                size="icon"
-                aria-label="Назад"
-                className={`h-14! w-14!`}
-            >
-                <img src='/back.svg' width="36" height="36" 
-                />
-            </Button>
+          <Link
+            to="/"
+            aria-label="Назад"
+            className="px-btn px-btn--solid px-btn--icon absolute left-6 top-6 z-10 size-16! min-h-0! p-0! sm:left-12 sm:top-12"
+          >
+            <img src="/icons/back.svg" width="32" height="32" alt="" />
           </Link>
           
           <div className={`flex flex-col`}>
