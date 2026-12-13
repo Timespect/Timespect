@@ -6,6 +6,7 @@ import Register from './pages/Register';
 import ConfirmEmail from './pages/ConfirmEmail';
 import Home from './pages/Home'
 import Customize from './pages/Customize'
+import Loading from './pages/Loading'
 import { DEFAULT_CUSTOMIZATION, type CustomizationOptions } from './types/customization'
 
 function AppRoutes() {
@@ -19,8 +20,11 @@ function AppRoutes() {
       <Route path="/register" element={<Register />} />
       <Route path="/register/confirm" element={<ConfirmEmail />} />
       <Route path="/login" element={<Login />} />
-      <Route path="/home" element={<Home initialFiles={files} onContinue={(nextFiles) => { setFiles(nextFiles); navigate('home/customize') }} />} />
+      <Route path="/home" element={<Home initialFiles={files} onContinue={(nextFiles) => { setFiles(nextFiles); navigate('/home/customize') }} />} />
       <Route path="/home/customize" element={<Customize files={files} options={options} onOptionsChange={setOptions} onBack={() => navigate('/home')} />} />
+      {/* Этого роута (/loading) не должно быть, его надо убрать,
+          но только после реализации реального процессинга на бэке */}
+      <Route path="/loading" element={<Loading />} />
     </Routes>
   )
 }

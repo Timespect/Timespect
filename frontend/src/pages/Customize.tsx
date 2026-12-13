@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Button, Field, PixelFilters, Text } from '../../pixelization/index'
 import AppLayout from './AppLayout'
 import { createCustomizationFormData, type CustomizationOptions } from '../types/customization'
@@ -20,6 +20,7 @@ const papers = [
 const colors = ['#3049BE', '#9428F0', '#55D12D', '#F03638']
 
 export default function Customize({ files, options, onOptionsChange, onBack }: Props) {
+  const navigate = useNavigate()
   const colorInput = useRef<HTMLInputElement>(null)
   const [error, setError] = useState('')
   const update = <K extends keyof CustomizationOptions>(key: K, value: CustomizationOptions[K]) => {
@@ -44,6 +45,7 @@ export default function Customize({ files, options, onOptionsChange, onBack }: P
     setError('')
     const request = createCustomizationFormData(files, options)
     window.dispatchEvent(new CustomEvent('timespect:customization-ready', { detail: request }))
+    navigate('/loading')
   }
 
   return (
