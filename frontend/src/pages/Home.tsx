@@ -27,11 +27,12 @@ function iconFor(name: string) {
 }
 
 type Props = {
+  initialFiles?: File[]
   onContinue?: (files: File[]) => void
 }
 
-export default function Home({ onContinue }: Props) {
-  const [files, setFiles] = useState<File[]>([])
+export default function Home({ initialFiles = [], onContinue }: Props) {
+  const [files, setFiles] = useState<File[]>(initialFiles)
   const [dragging, setDragging] = useState(false)
   const [notice, setNotice] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)

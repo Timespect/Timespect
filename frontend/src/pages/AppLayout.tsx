@@ -35,7 +35,7 @@ export default function AppLayout({ subtitle, children }: Props) {
           aria-label="Открыть меню"
           aria-expanded={open}
           aria-controls="side-menu"
-          className="absolute size-16 left-12 top-12 z-10"
+          className="fixed left-6 top-6 z-30 size-16 sm:left-12 sm:top-12"
           onClick={() => setOpen(true)}
         >
           <svg width="32" height="32" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="2">
